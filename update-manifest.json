@@ -2,8 +2,5 @@
   "latestVersion": "1.0.0",
   "releaseDate": "2026-12-04",
   "releaseNotes": "首个版本：项目制文件管理、表单上传、自动落位、打包与导入。",
-  "downloadUrls": {
-    "windows": "https://gitee.com/GoodLarry/flowfile-updates/releases"
-  },
   "minSupportedVersion": "0.9.0"
 }
