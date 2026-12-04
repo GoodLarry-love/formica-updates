@@ -1,37 +1,15 @@
 # flowfile-updates
 
-#### 介绍
-Flowfile 更新清单托管（配帽子云静态站）
+Flowfile 自动更新清单仓库。配合帽子云静态托管，软件端定时拉取：
 
-#### 软件架构
-软件架构说明
+    https://<应用名>.maozi.io/update-manifest.json
 
+## 发版流程
+1. 改 `update-manifest.json` 的 `latestVersion` / `releaseNotes` / 下载地址；
+2. `git push`——帽子云自动重新部署，软件端 24 小时内感知。
 
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+字段约定：
+- `latestVersion`：语义化版本，与 `package.json` 一致
+- `releaseNotes`：Markdown 文本，软件内直接渲染
+- `downloadUrls.windows`：MS Store 安装页链接（ms-windows-store://pdp/?ProductId=...）或直链
+- `minSupportedVersion`：低于此版本软件提示「必须更新」（强更开关）
